@@ -1,0 +1,67 @@
+DataGrid (Detailed Requirements)
+Goal: Build a spreadsheet-like DataGrid in React (no third-party libraries) that supports editing, adding rows/columns, mouse drag selection, copy & paste of rectangular ranges, and automatically extends the grid if the pasted area would overflow.
+ 
+
+ 
+
+
+Note: The attached mock is a sample design for understanding only. Please come up with a polished, user-friendly design and visual improvements — feel free to make it look better while keeping the functionality intact.
+Functional Requirements
+UI Structure:
+1.	Top row: Header columns (Red cells)
+2.	Left column: Label rows (Green cells)
+3.	Body: Grid of editable cells (White cells)
+4.	Buttons:
+a.	Add Column (adds a new header column)
+b.	Add Row (adds a new label row)
+Core Behaviors
+1.	Editable Cells: Clicking a cell enters edit mode. Press Enter or blur to save, Esc to cancel.
+2.	Add Row: Appends a new label row and corresponding cells.
+3.	Add Column: Appends a new header column and corresponding cells.
+4.	Drag Selection: Click and drag to select rectangular cell regions.
+5.	Copy/Cut/Paste:
+   - Ctrl+C copies the selected range.
+   - Ctrl+X cuts (copies then clears).
+   - Ctrl+V pastes the clipboard into the selected area, adding rows/columns as needed.
+6.	Keyboard Navigation: Arrow keys move, Enter/Tab navigate cells.
+7.	Optional: Persist grid state using localStorage.
+
+UX Details & Edge Cases
+1.	Only body cells are selectable.
+2.	Support external paste (e.g., from Excel/Sheets) with \t and \n parsing.
+3.	Paste overflow automatically expands the grid.
+4.	Highlight selected cells visually.
+
+Acceptance Criteria
+1.	Editable cells work as expected.
+2.	Add Row/Column to increase grid size.
+3.	Drag selection highlights the range.
+4.	Copy/Cut/Paste works correctly.
+5.	Paste auto-expands the grid if needed.
+6.	Keyboard navigation is functional.
+7.	No third-party libraries used.
+
+Test Cases
+1.	Edit a single cell and verify the save.
+2.	Add a new row/column and confirm the structure.
+3.	Copy 2x3 block and paste elsewhere.
+4.	Cut block, verify original clears, and paste works.
+5.	Paste data that expands the grid dynamically.
+6.	Shift-click extends selection correctly.
+
+Deliverables
+
+- React project (no third-party libs)
+- README with setup instructions, data model explanation, and demo
+- Host this application on Vercel
+
+Implementation Hints
+
+Recommended components: Grid, HeaderRow, LabelColumn, Cell, SelectionLayer. Use React functional components and hooks. Handle Ctrl+C/X/V, arrow keys, and Tab for navigation. Memoize cells to avoid unnecessary re-renders.
+
+Bonus Features (Optional but Recommended)
+
+1.	Undo/Redo
+2.	Resizable columns/rows
+3.	Context menu
+4.	Pattern repetition paste
